@@ -29,7 +29,13 @@ tela=pygame.display.set_mode((LARGURA,ALTURA))
 #função para desenhar o tabuleiro
 def desenhar_tabuleiro():
     tela.fill(BRANCO)
-    pygame.draw.rect(tela, CINZA, (MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_TAB, TAMANHO_TAB))
+    pygame.draw.rect(tela, BRANCO, (MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_TAB, TAMANHO_TAB))
+    #laço que vai desenhar as linhas, apesar de ser um tabuleiro 5x5 tem so 4 linhas horizontais e verticais por isso vai de 1 ate 4
+    for i in range(1, LINHAS):
+        #linhas horizontais
+        pos_x=MARGEM_LARGURA+(TAMANHO_DA_CASA*i)
+        pygame.draw.line(tela, CINZA, (pos_x, MARGEM_ALTURA), (pos_x, MARGEM_ALTURA+TAMANHO_TAB), 5)
+        #linhas verticais
 
 rodando=True
 
@@ -39,7 +45,7 @@ while rodando:
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
             rodando=False
-    tela.fill(BRANCO)
+    desenhar_tabuleiro()
     pygame.display.flip()
 pygame.quit()
 sys.exit()
