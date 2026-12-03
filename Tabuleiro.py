@@ -37,7 +37,7 @@ def desenhar_tabuleiro():
         pygame.draw.line(tela, CINZA, (pos_x, MARGEM_ALTURA), (pos_x, MARGEM_ALTURA+TAMANHO_TAB), 5)
         #linhas horizontais
         pos_y=MARGEM_ALTURA+(TAMANHO_DA_CASA*i)
-        pygame.draw.line(tela, CINZA, (pos_y, MARGEM_LARGURA), (pos_y, MARGEM_LARGURA+TAMANHO_TAB), 5)
+        pygame.draw.line(tela, CINZA, (MARGEM_LARGURA, pos_y), (MARGEM_LARGURA+TAMANHO_TAB, pos_y), 5)
 
 rodando=True
 
