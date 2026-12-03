@@ -56,7 +56,14 @@ def desenhar_jogada(linha, coluna, jogador):
 def salvar_jogada(linha, coluna, jogador):
     tabuleiro[linha][coluna]=jogador
     return tabuleiro
+def desenhar_jogadas_salvas():
+    for linha in range(LINHAS):
+        for coluna in range(LINHAS):
+            jogador=tabuleiro[linha][coluna]
+            if jogador is not None:
+                desenhar_jogada(linha, coluna, jogador)
 rodando=True
+ninguem_ganhou=True
 
 tabuleiro=[[None]*5 for _ in range(5)]
 
@@ -71,13 +78,14 @@ while rodando:
                 linha, coluna=casa
                 print(f"casa clicada: linha {linha}, coluna {coluna}")
                 if tabuleiro[linha][coluna] is None:
-                    desenhar_jogada(linha, coluna, Jogador_atual)
                     salvar_jogada(linha, coluna, Jogador_atual)
                     if Jogador_atual=="X":
                         Jogador_atual="O"
                     else:
                         Jogador_atual="X"
+                    print(f"tabuleiro: {tabuleiro}")
     desenhar_tabuleiro()
+    desenhar_jogadas_salvas()
     pygame.display.flip()
 pygame.quit()
 sys.exit()
