@@ -38,7 +38,11 @@ def desenhar_tabuleiro():
         #linhas horizontais
         pos_y=MARGEM_ALTURA+(TAMANHO_DA_CASA*i)
         pygame.draw.line(tela, CINZA, (MARGEM_LARGURA, pos_y), (MARGEM_LARGURA+TAMANHO_TAB, pos_y), 5)
-
+def casa_clicada(posi_x, posi_y):
+    if posi_x>MARGEM_LARGURA and posi_x<MARGEM_LARGURA+TAMANHO_TAB and posi_y>MARGEM_ALTURA and posi_y<MARGEM_ALTURA+TAMANHO_TAB:
+        coluna=(posi_x-MARGEM_LARGURA)//TAMANHO_DA_CASA
+        linha=(posi_y-MARGEM_ALTURA)//TAMANHO_DA_CASA
+        return (linha, coluna)
 rodando=True
 
 tabuleiro=([None]*5 for _ in range(5))
@@ -47,6 +51,12 @@ while rodando:
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
             rodando=False
+        if event.type==pygame.MOUSEBUTTONDOWN:
+            posi_x, posi_y=pygame.mouse.get_pos()
+            casa=casa_clicada(posi_x, posi_y)
+            if casa:
+                linha, coluna=casa
+                print(f"casa clicada: linha {linha}, coluna {coluna}")
     desenhar_tabuleiro()
     pygame.display.flip()
 pygame.quit()
