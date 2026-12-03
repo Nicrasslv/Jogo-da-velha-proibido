@@ -32,10 +32,12 @@ def desenhar_tabuleiro():
     pygame.draw.rect(tela, BRANCO, (MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_TAB, TAMANHO_TAB))
     #laço que vai desenhar as linhas, apesar de ser um tabuleiro 5x5 tem so 4 linhas horizontais e verticais por isso vai de 1 ate 4
     for i in range(1, LINHAS):
-        #linhas horizontais
+        #linhas verticais
         pos_x=MARGEM_LARGURA+(TAMANHO_DA_CASA*i)
         pygame.draw.line(tela, CINZA, (pos_x, MARGEM_ALTURA), (pos_x, MARGEM_ALTURA+TAMANHO_TAB), 5)
-        #linhas verticais
+        #linhas horizontais
+        pos_y=MARGEM_ALTURA+(TAMANHO_DA_CASA*i)
+        pygame.draw.line(tela, CINZA, (pos_y, MARGEM_LARGURA), (pos_y, MARGEM_LARGURA+TAMANHO_TAB), 5)
 
 rodando=True
 
