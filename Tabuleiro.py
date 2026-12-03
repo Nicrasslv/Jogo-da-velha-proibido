@@ -62,8 +62,41 @@ def desenhar_jogadas_salvas():
             jogador=tabuleiro[linha][coluna]
             if jogador is not None:
                 desenhar_jogada(linha, coluna, jogador)
+def verificar_vencedor():
+    for linha in range(LINHAS):
+        if tabuleiro[linha][0] is not None:
+            if tabuleiro[linha][0]==tabuleiro[linha][1]==tabuleiro[linha][2]==tabuleiro[linha][3]==tabuleiro[linha][4]:
+                ganhador=tabuleiro[linha][0]
+                return ganhador
+    for coluna in range(LINHAS):
+        if tabuleiro[0][coluna] is not None:
+            if tabuleiro[0][coluna]==tabuleiro[1][coluna]==tabuleiro[2][coluna]==tabuleiro[3][coluna]==tabuleiro[4][coluna]:
+                ganhador=tabuleiro[0][coluna]
+                return ganhador
+    if tabuleiro[0][0] is not None:
+        if tabuleiro[0][0]==tabuleiro[1][1]==tabuleiro[2][2]==tabuleiro[3][3]==tabuleiro[4][4]:
+            ganhador=tabuleiro[0][0]
+            return ganhador
+    if tabuleiro[0][4] is not None:
+        if tabuleiro[0][4]==tabuleiro[1][3]==tabuleiro[2][2]==tabuleiro[3][1]==tabuleiro[4][0]:
+            ganhador=tabuleiro[0][4]
+            return ganhador
+    if tabuleiro[0][2] is not None:
+        if tabuleiro[0][2]==tabuleiro[1][1]==tabuleiro[2][0]==tabuleiro[1][3]==tabuleiro[2][4]:
+            ganhador=tabuleiro[0][2]
+            return ganhador
+    if tabuleiro[1][2] is not None:
+        if tabuleiro[1][2]==tabuleiro[2][1]==tabuleiro[3][0]==tabuleiro[2][3]==tabuleiro[3][4]:
+            ganhador=tabuleiro[1][2]
+            return ganhador
+    if tabuleiro[2][2] is not None:
+        if tabuleiro[2][2]==tabuleiro[3][1]==tabuleiro[4][0]==tabuleiro[3][3]==tabuleiro[4][4]:
+            ganhador=tabuleiro[2][2]
+            return ganhador
+    return None
 rodando=True
 ninguem_ganhou=True
+Ganhador=None
 
 tabuleiro=[[None]*5 for _ in range(5)]
 
@@ -71,19 +104,25 @@ while rodando:
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
             rodando=False
-        if event.type==pygame.MOUSEBUTTONDOWN:
-            posi_x, posi_y=pygame.mouse.get_pos()
-            casa=casa_clicada(posi_x, posi_y)
-            if casa:
-                linha, coluna=casa
-                print(f"casa clicada: linha {linha}, coluna {coluna}")
-                if tabuleiro[linha][coluna] is None:
-                    salvar_jogada(linha, coluna, Jogador_atual)
-                    if Jogador_atual=="X":
-                        Jogador_atual="O"
-                    else:
-                        Jogador_atual="X"
-                    print(f"tabuleiro: {tabuleiro}")
+        if ninguem_ganhou:
+            if Ganhador is not None:
+                print(f"Vencedor: {Ganhador}")
+                ninguem_ganhou=False
+            if event.type==pygame.MOUSEBUTTONDOWN:
+                posi_x, posi_y=pygame.mouse.get_pos()
+                casa=casa_clicada(posi_x, posi_y)
+                if casa:
+                    linha, coluna=casa
+                    print(f"casa clicada: linha {linha}, coluna {coluna}")
+                    if tabuleiro[linha][coluna] is None:
+                        salvar_jogada(linha, coluna, Jogador_atual)
+                        if Jogador_atual=="X":
+                            Jogador_atual="O"
+                        else:
+                            Jogador_atual="X"
+                        print(f"tabuleiro: {tabuleiro}")
+    Ganhador=verificar_vencedor()
+    
     desenhar_tabuleiro()
     desenhar_jogadas_salvas()
     pygame.display.flip()
