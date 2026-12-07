@@ -1,5 +1,6 @@
 import pygame
 import sys
+import poderesFOGO  
 pygame.init()
 
 
@@ -116,34 +117,63 @@ ninguem_ganhou=True
 Ganhador=None
 
 tabuleiro=[[None]*5 for _ in range(5)]
+modo_poder = None
+usos_fogo = {"3x3": True, "bloqueio": True}
 
 while rodando:
     for event in pygame.event.get():
-        if event.type==pygame.QUIT:
-            rodando=False
+        if event.type == pygame.QUIT:
+            rodando = False
         if ninguem_ganhou:
             if Ganhador is not None:
                 print(f"Vencedor: {Ganhador}")
-                ninguem_ganhou=False
-            if event.type==pygame.MOUSEBUTTONDOWN:
-                posi_x, posi_y=pygame.mouse.get_pos()
-                casa=casa_clicada(posi_x, posi_y)
+                ninguem_ganhou = False
+
+            if event.type == pygame.KEYDOWN:
+                if Jogador_atual == "X":
+                    if event.key == pygame.K_1 and usos_fogo["3x3"]:
+                        modo_poder = "3x3"
+                        print("X ativou Fogo 3x3!")
+                    elif event.key == pygame.K_2 and usos_fogo["bloqueio"]:
+                        modo_poder = "bloqueio"
+                        print("X ativou Bloqueio de Fogo!")
+                    elif event.key == pygame.K_ESCAPE:
+                        modo_poder = None
+
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                posi_x, posi_y = pygame.mouse.get_pos()
+                casa = casa_clicada(posi_x, posi_y)
                 if casa:
-                    linha, coluna=casa
+                    linha, coluna = casa
                     print(f"casa clicada: linha {linha}, coluna {coluna}")
-                    if tabuleiro[linha][coluna] is None:
-                        salvar_jogada(linha, coluna, Jogador_atual)
-                        if Jogador_atual=="X":
-                            Jogador_atual="O"
-                        else:
-                            Jogador_atual="X"
-                        print(f"tabuleiro: {tabuleiro}")
-    Ganhador=verificar_vencedor()
-    
+
+                    if Jogador_atual == "X" and modo_poder == "3x3":
+                        poderesFOGO.queimar_3x3(tabuleiro, linha, coluna)
+                        usos_fogo["3x3"] = False
+                        modo_poder = None
+                    elif Jogador_atual == "X" and modo_poder == "bloqueio":
+                        poderesFOGO.queimar_casa_temporaria(tabuleiro, linha, coluna)
+                        usos_fogo["bloqueio"] = False
+                        modo_poder = None
+                        Jogador_atual = "O"
+                    else:
+                        if tabuleiro[linha][coluna] is None and poderesFOGO.matriz_fogo[linha][coluna] == 0:
+                            salvar_jogada(linha, coluna, Jogador_atual)
+                            poderesFOGO.atualizar_fogo()
+                            modo_poder = None
+                            if Jogador_atual == "X":
+                                Jogador_atual = "O"
+                            else:
+                                Jogador_atual = "X"
+                            print(f"tabuleiro: {tabuleiro}")
+
+    Ganhador = verificar_vencedor()
+
     desenhar_tabuleiro()
+    poderesFOGO.desenhar_fogo(tela, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA)
     desenhar_jogadas_salvas()
     desenhar_mana()
     pygame.display.flip()
+
 pygame.quit()
 sys.exit()
-
