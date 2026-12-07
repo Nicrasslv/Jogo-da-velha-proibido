@@ -94,6 +94,23 @@ def verificar_vencedor():
             ganhador=tabuleiro[2][2]
             return ganhador
     return None
+#Mana
+
+mana_x = 100
+mana_y = 50
+barrinha_comprimento = 300
+qtd_quadradinhos = 6
+largura_quadradinho = barrinha_comprimento // qtd_quadradinhos
+cor_quadradinho = (57, 255, 20)
+cor_contorno = (0, 120, 0)
+
+#Função desenhar_mana() para criar a barrinha com os 6 quadradinhos
+def desenhar_mana():
+    for i in range(6):
+        pos_x = mana_x + (largura_quadradinho * i)
+        pygame.draw.rect(tela, cor_quadradinho, (pos_x, mana_y, largura_quadradinho, 50))
+        pygame.draw.rect(tela, cor_contorno, (pos_x, mana_y, largura_quadradinho, 50), 1)
+#---------------------------------
 rodando=True
 ninguem_ganhou=True
 Ganhador=None
@@ -125,6 +142,7 @@ while rodando:
     
     desenhar_tabuleiro()
     desenhar_jogadas_salvas()
+    desenhar_mana()
     pygame.display.flip()
 pygame.quit()
 sys.exit()
