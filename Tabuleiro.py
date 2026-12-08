@@ -97,20 +97,26 @@ def verificar_vencedor():
     return None
 #Mana
 
-mana_x = 100
+mana_x1 = 100 #Água
+mana_x2 = 1200 #Fogo
 mana_y = 50
 barrinha_comprimento = 300
 qtd_quadradinhos = 6
 largura_quadradinho = barrinha_comprimento // qtd_quadradinhos
-cor_quadradinho = (30, 144, 255)
-cor_contorno = (10, 40, 120)
+cor_quadradinho = (30, 144, 255) #Água
+cor_quadradinho2 = (255, 100, 0) #Fogo
+cor_contorno = (10, 40, 120) #Água
+cor_contorno2 = (120, 20, 0) #Fogo
 
-#Função desenhar_mana() para criar a barrinha com os 6 quadradinhos
+#Função desenhar_mana() para criar a barrinha com os 6 quadradinhos (água e fogo)
 def desenhar_mana():
     for i in range(6):
-        pos_x = mana_x + (largura_quadradinho * i)
-        pygame.draw.rect(tela, cor_quadradinho, (pos_x, mana_y, largura_quadradinho, 50))
-        pygame.draw.rect(tela, cor_contorno, (pos_x, mana_y, largura_quadradinho, 50), 1)
+        pos_x1 = mana_x1 + (largura_quadradinho * i)
+        pygame.draw.rect(tela, cor_quadradinho, (pos_x1, mana_y, largura_quadradinho, 50))
+        pygame.draw.rect(tela, cor_contorno, (pos_x1, mana_y, largura_quadradinho, 50), 1)
+        pos_x2 = mana_x2 + (largura_quadradinho * i)
+        pygame.draw.rect(tela, cor_quadradinho2, (pos_x2, mana_y, largura_quadradinho, 50))
+        pygame.draw.rect(tela, cor_contorno2, (pos_x2, mana_y, largura_quadradinho, 50), 1)
 #---------------------------------
 rodando=True
 ninguem_ganhou=True
