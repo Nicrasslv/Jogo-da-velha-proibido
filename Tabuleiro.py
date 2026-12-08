@@ -94,7 +94,31 @@ def verificar_vencedor():
         if tabuleiro[2][2]==tabuleiro[3][1]==tabuleiro[4][0]==tabuleiro[3][3]==tabuleiro[4][4]:
             ganhador=tabuleiro[2][2]
             return ganhador
+    if tabuleiro[4][2] is not None:
+        if tabuleiro[4][2]==tabuleiro[3][1]==tabuleiro[2][0]==tabuleiro[3][3]==tabuleiro[2][4]:
+            ganhador=tabuleiro[4][2]
+            return ganhador
+    if tabuleiro[3][2] is not None:
+        if tabuleiro[3][2]==tabuleiro[2][1]==tabuleiro[1][0]==tabuleiro[2][3]==tabuleiro[1][4]:
+            ganhador=tabuleiro[3][2]
+            return ganhador
+    if tabuleiro[2][2] is not None:
+        if tabuleiro[2][2]==tabuleiro[1][1]==tabuleiro[0][0]==tabuleiro[1][3]==tabuleiro[0][4]:
+            ganhador=tabuleiro[2][2]
+            return ganhador
     return None
+#função pra verificar se o tabuleiro ta cheio e se empatou
+def tabuleiro_cheio():
+    ganhador="empate"
+    for linha in range(LINHAS):
+        for coluna in range(LINHAS):
+            if tabuleiro[linha][coluna] is None:
+                return None
+    return "empate"
+#função para desenhar a caixa que vai guardar o botão de reiniciar e o botão
+#função pra desenhar o quadrado para reiniciar o jogo
+def desenhar_reiniciar():
+    aduidi=0
 #Mana 
 
 mana_x1 = 100 #Água
@@ -142,8 +166,12 @@ while rodando:
             rodando = False
         if ninguem_ganhou:
             if Ganhador is not None:
-                print(f"Vencedor: {Ganhador}")
-                ninguem_ganhou = False
+                if Ganhador == "empate":
+                    print("Empate")
+                    ninguem_ganhou = False
+                if Ganhador == "X" or Ganhador == "O":
+                    print(f"Vencedor: {Ganhador}")
+                    ninguem_ganhou = False
 
             if event.type == pygame.KEYDOWN:
                 if Jogador_atual == "X":
@@ -184,13 +212,16 @@ while rodando:
                             else:
                                 Jogador_atual = "X"
                             print(f"tabuleiro: {tabuleiro}")
-
-    Ganhador = verificar_vencedor()
-
+    if Ganhador is None:
+        Ganhador = tabuleiro_cheio()
+    if Ganhador is None:
+        Ganhador = verificar_vencedor()
     desenhar_tabuleiro()
     poderesFOGO.desenhar_fogo(tela, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA)
     desenhar_jogadas_salvas()
     desenhar_mana()
+    if ninguem_ganhou == False:
+        desenhar_reiniciar()
     pygame.display.flip()
 
 pygame.quit()
