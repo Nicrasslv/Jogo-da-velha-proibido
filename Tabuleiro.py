@@ -11,6 +11,9 @@ PRETO=(0,0,0)
 AZUL=(0,0,255)
 VERMELHO=(255,0,0)
 CINZA=(50,50,50)
+VERDE=(0,255,0)
+CINZA_CLARO=(240,240,240)
+VERDE_ESCURO=(0,200,0)
 #tamanho base da tela e tabuleiro
 LARGURA=1600
 
@@ -117,8 +120,23 @@ def tabuleiro_cheio():
     return "empate"
 #função para desenhar a caixa que vai guardar o botão de reiniciar e o botão
 #função pra desenhar o quadrado para reiniciar o jogo
-def desenhar_reiniciar():
-    aduidi=0
+def desenhar_reiniciar_e_sair():
+    pygame.draw.rect(tela, CINZA, (600, 460, 180, 50))
+    fonte=pygame.font.SysFont(None, 30)
+    texto=fonte.render("Reiniciar", True, BRANCO)
+    tela.blit(texto, (645, 475))
+    pygame.draw.rect(tela, CINZA, (820, 460, 180, 50))
+    texto2=fonte.render("Sair", True, BRANCO)
+    if Ganhador is not "empate":
+        texto3=fonte.render(f'a partida acabou, {Ganhador} ganhou!', True, VERDE_ESCURO)
+        tela.blit(texto3, (650, 430))
+    else:
+        texto3=fonte.render(f'a partida acabou, empatou!', True, VERDE_ESCURO)
+        tela.blit(texto3, (670, 430))
+    tela.blit(texto2, (890, 475))
+def desenhar_caixa_dos_botoes():
+    pygame.draw.rect(tela, CINZA_CLARO, (580, 420, 440, 100))
+    pygame.draw.rect(tela, (000, 200, 255), (580, 420, 440, 100), 5)
 #Mana 
 
 mana_x1 = 100 #Água
@@ -220,8 +238,9 @@ while rodando:
     poderesFOGO.desenhar_fogo(tela, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA)
     desenhar_jogadas_salvas()
     desenhar_mana()
-    if ninguem_ganhou == False:
-        desenhar_reiniciar()
+    if Ganhador is not None:
+        desenhar_caixa_dos_botoes()
+        desenhar_reiniciar_e_sair()
     pygame.display.flip()
 
 pygame.quit()
