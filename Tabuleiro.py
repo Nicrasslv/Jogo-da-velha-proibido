@@ -95,7 +95,7 @@ def verificar_vencedor():
             ganhador=tabuleiro[2][2]
             return ganhador
     return None
-#Mana
+#Mana 
 
 mana_x1 = 100 #Água
 mana_x2 = 1200 #Fogo
@@ -108,14 +108,24 @@ cor_quadradinho2 = (255, 100, 0) #Fogo
 cor_contorno = (10, 40, 120) #Água
 cor_contorno2 = (120, 20, 0) #Fogo
 
+#Mana de cada jogador e custos
+mana_X = 6
+mana_O = 6
+custo_skill_fogo1 = 4
+custo_skill_fogo2 = 2
+custo_skill_agua1 = 2
+custo_skill_agua2 = 4
+
 #Função desenhar_mana() para criar a barrinha com os 6 quadradinhos (água e fogo)
 def desenhar_mana():
     for i in range(6):
         pos_x1 = mana_x1 + (largura_quadradinho * i)
-        pygame.draw.rect(tela, cor_quadradinho, (pos_x1, mana_y, largura_quadradinho, 50))
+        if i < mana_O: #esse quadradinho está cheio? se sim, ele ganha a cor, se não, fica so com a borda
+            pygame.draw.rect(tela, cor_quadradinho, (pos_x1, mana_y, largura_quadradinho, 50))
         pygame.draw.rect(tela, cor_contorno, (pos_x1, mana_y, largura_quadradinho, 50), 1)
         pos_x2 = mana_x2 + (largura_quadradinho * i)
-        pygame.draw.rect(tela, cor_quadradinho2, (pos_x2, mana_y, largura_quadradinho, 50))
+        if i < mana_X:
+            pygame.draw.rect(tela, cor_quadradinho2, (pos_x2, mana_y, largura_quadradinho, 50))
         pygame.draw.rect(tela, cor_contorno2, (pos_x2, mana_y, largura_quadradinho, 50), 1)
 #---------------------------------
 rodando=True
@@ -137,10 +147,10 @@ while rodando:
 
             if event.type == pygame.KEYDOWN:
                 if Jogador_atual == "X":
-                    if event.key == pygame.K_1 and usos_fogo["3x3"]:
+                    if event.key == pygame.K_1 and usos_fogo["3x3"] and mana_X >= custo_skill_fogo1:
                         modo_poder = "3x3"
                         print("X ativou Fogo 3x3!")
-                    elif event.key == pygame.K_2 and usos_fogo["bloqueio"]:
+                    elif event.key == pygame.K_2 and usos_fogo["bloqueio"] and mana_X >= custo_skill_fogo2:
                         modo_poder = "bloqueio"
                         print("X ativou Bloqueio de Fogo!")
                     elif event.key == pygame.K_ESCAPE:
@@ -156,10 +166,12 @@ while rodando:
                     if Jogador_atual == "X" and modo_poder == "3x3":
                         poderesFOGO.queimar_3x3(tabuleiro, linha, coluna)
                         usos_fogo["3x3"] = False
+                        mana_X = mana_X - custo_skill_fogo1
                         modo_poder = None
                     elif Jogador_atual == "X" and modo_poder == "bloqueio":
                         poderesFOGO.queimar_casa_temporaria(tabuleiro, linha, coluna)
                         usos_fogo["bloqueio"] = False
+                        mana_X = mana_X - custo_skill_fogo2
                         modo_poder = None
                         Jogador_atual = "O"
                     else:
