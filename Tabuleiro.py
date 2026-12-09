@@ -158,6 +158,8 @@ custo_skill_fogo1 = 4
 custo_skill_fogo2 = 2
 custo_skill_agua1 = 2
 custo_skill_agua2 = 4
+jogadas_X = 0
+jogadas_O = 0
 
 #Função desenhar_mana() para criar a barrinha com os 6 quadradinhos (água e fogo)
 def desenhar_mana():
@@ -246,6 +248,10 @@ while rodando:
                             salvar_jogada(linha, coluna, Jogador_atual)
                             if Jogador_atual == "X":
                                 poderesAGUA.verificar_armadilha(linha, coluna)
+                            if Jogador_atual == "X":
+                                jogadas_X += 1
+                            else:
+                                jogadas_O += 1          
                             poderesFOGO.atualizar_fogo()
                             modo_poder = None
                             if Jogador_atual == "X":
