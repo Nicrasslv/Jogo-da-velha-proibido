@@ -15,7 +15,7 @@ def queimar_3x3(tabuleiro, linha_centro, coluna_centro):
 
 
 def queimar_casa_temporaria(tabuleiro, linha, coluna):
-    tabuleiro[linha][coluna] = None
+    tabuleiro[linha][coluna] = tabuleiro[linha][coluna]  # Mantém o valor da casa, mas marca como queimada
     matriz_fogo[linha][coluna] = 2
 
 

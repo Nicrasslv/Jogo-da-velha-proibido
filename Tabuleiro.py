@@ -242,17 +242,17 @@ while rodando:
                     linha, coluna = casa
                     print(f"casa clicada: linha {linha}, coluna {coluna}")
 
+                    if tabuleiro[linha][coluna] is None and poderesFOGO.matriz_fogo[linha][coluna] == 0:
+                        if Jogador_atual == "X" and modo_poder == "bloqueio":
+                            poderesFOGO.queimar_casa_temporaria(tabuleiro, linha, coluna)
+                            usos_fogo["bloqueio"] = False
+                            mana_X = mana_X - custo_skill_fogo2
+                            modo_poder = None
                     if Jogador_atual == "X" and modo_poder == "3x3":
                         poderesFOGO.queimar_3x3(tabuleiro, linha, coluna)
                         usos_fogo["3x3"] = False
                         mana_X = mana_X - custo_skill_fogo1
                         modo_poder = None
-                    elif Jogador_atual == "X" and modo_poder == "bloqueio":
-                        poderesFOGO.queimar_casa_temporaria(tabuleiro, linha, coluna)
-                        usos_fogo["bloqueio"] = False
-                        mana_X = mana_X - custo_skill_fogo2
-                        modo_poder = None
-                        Jogador_atual = "O"
                     elif Jogador_atual == "O" and modo_poder == "tsunami":
                         poderesAGUA.iniciar_tsunami(linha, coluna)
                         usos_agua["tsunami"] = False
