@@ -218,19 +218,19 @@ while rodando:
                     ninguem_ganhou = False
             if event.type == pygame.KEYDOWN:
                 if Jogador_atual == "X":
-                    if event.key == pygame.K_1 and usos_fogo["3x3"] and mana_X >= custo_skill_fogo1:
+                    if event.key == pygame.K_1 and mana_X >= custo_skill_fogo1:
                         modo_poder = "3x3"
                         print("X ativou Fogo 3x3!")
-                    elif event.key == pygame.K_2 and usos_fogo["bloqueio"] and mana_X >= custo_skill_fogo2:
+                    elif event.key == pygame.K_2 and mana_X >= custo_skill_fogo2:
                         modo_poder = "bloqueio"
                         print("X ativou Bloqueio de Fogo!")
                     elif event.key == pygame.K_ESCAPE:
                         modo_poder = None
                 if Jogador_atual == "O":
-                    if event.key == pygame.K_1 and usos_agua["tsunami"] and mana_O >= custo_skill_agua1:
+                    if event.key == pygame.K_1 and mana_O >= custo_skill_agua1:
                         modo_poder = "tsunami"
                         print("O ativou o Tsunami!")
-                    elif event.key == pygame.K_2 and usos_agua["armadilha"] and mana_O >= custo_skill_agua2:
+                    elif event.key == pygame.K_2 and mana_O >= custo_skill_agua2:
                         modo_poder = "armadilha"
                         print("O ativou a Armadilha!")
                     elif event.key == pygame.K_ESCAPE:
@@ -270,9 +270,23 @@ while rodando:
                             if Jogador_atual == "X":
                                 poderesAGUA.verificar_armadilha(linha, coluna)
                             if Jogador_atual == "X":
-                                jogadas_X += 1
+                               if mana_X < 6:
+                                   jogadas_X += 1
+                                   if jogadas_X == 2:
+                                       mana_X = min(mana_X + 3, 6)
+                                   if jogadas_X == 4:
+                                       mana_X = 6
+                                   if mana_X == 6:
+                                       jogadas_X = 0
                             else:
-                                jogadas_O += 1          
+                                if mana_O < 6:
+                                    jogadas_O += 1
+                                    if jogadas_O == 2:
+                                        mana_O = min(mana_O + 3, 6)
+                                    if jogadas_O == 4:
+                                        mana_O = 6
+                                    if mana_O == 6:
+                                        jogadas_O = 0
                             poderesFOGO.atualizar_fogo()
                             modo_poder = None
                             if Jogador_atual == "X":
