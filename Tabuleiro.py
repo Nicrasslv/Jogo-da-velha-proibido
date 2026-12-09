@@ -190,7 +190,6 @@ while rodando:
                 if Ganhador == "X" or Ganhador == "O":
                     print(f"Vencedor: {Ganhador}")
                     ninguem_ganhou = False
-
             if event.type == pygame.KEYDOWN:
                 if Jogador_atual == "X":
                     if event.key == pygame.K_1 and usos_fogo["3x3"] and mana_X >= custo_skill_fogo1:
@@ -230,6 +229,24 @@ while rodando:
                             else:
                                 Jogador_atual = "X"
                             print(f"tabuleiro: {tabuleiro}")
+        if ninguem_ganhou==False:
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                posi_x, posi_y = pygame.mouse.get_pos()
+                if Ganhador is not None:
+                    botao_reiniciar = pygame.Rect(600, 460, 180, 50)
+                    botao_sair = pygame.Rect(820, 460, 180, 50)
+                    if botao_reiniciar.collidepoint(posi_x, posi_y):
+                        tabuleiro = [[None] * 5 for _ in range(5)]
+                        Ganhador = None
+                        ninguem_ganhou = True
+                        Jogador_atual = "X"
+                        mana_X = 6
+                        mana_O = 6
+                        usos_fogo = {"3x3": True, "bloqueio": True}
+                        modo_poder = None
+                    elif botao_sair.collidepoint(posi_x, posi_y):
+                        rodando = False
+
     if Ganhador is None:
         Ganhador = tabuleiro_cheio()
     if Ganhador is None:
