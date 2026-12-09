@@ -15,6 +15,8 @@ CINZA=(50,50,50)
 VERDE=(0,255,0)
 CINZA_CLARO=(240,240,240)
 VERDE_ESCURO=(0,200,0)
+AZUL_CLARO=(0,200,255)
+VERMELHO_CLARO=(255,200,0)
 #tamanho base da tela e tabuleiro
 LARGURA=1600
 
@@ -31,6 +33,7 @@ LINHAS=5
 TAMANHO_DA_CASA=TAMANHO_TAB/LINHAS
 #tela
 tela=pygame.display.set_mode((LARGURA,ALTURA))
+pygame.display.set_caption("Jogo Da Velha Proibido")
 
 Jogador_atual="X"
 #função para desenhar o tabuleiro
@@ -138,6 +141,16 @@ def desenhar_reiniciar_e_sair():
 def desenhar_caixa_dos_botoes():
     pygame.draw.rect(tela, CINZA_CLARO, (580, 420, 440, 100))
     pygame.draw.rect(tela, (000, 200, 255), (580, 420, 440, 100), 5)
+def interface_dos_poderes():
+    fonte=pygame.font.SysFont(None, 30)
+    A1=fonte.render("Furia De Poseidon - 2 MP Tecla - 1", True, AZUL_CLARO)
+    A2=fonte.render("Caminho Sem Volta - 4 MP Tecla - 2", True, AZUL_CLARO)
+    F1=fonte.render("Labareda Bloqueadora - 2 MP Tecla - 2", True, VERMELHO_CLARO)
+    F2=fonte.render("Os Nonos Do Inferno - 4 MP Tecla - 1", True, VERMELHO_CLARO)
+    tela.blit(A1, (20, 450))
+    tela.blit(A2, (20, 550))
+    tela.blit(F1, (1220, 450))
+    tela.blit(F2, (1220, 550))
 #Mana 
 
 mana_x1 = 100 #Água
@@ -292,7 +305,7 @@ while rodando:
     if Ganhador is not None:
         desenhar_caixa_dos_botoes()
         desenhar_reiniciar_e_sair()
-    
+    interface_dos_poderes()
     pygame.display.flip()
     relogio.tick(60)
 
