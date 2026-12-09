@@ -141,16 +141,24 @@ def desenhar_reiniciar_e_sair():
 def desenhar_caixa_dos_botoes():
     pygame.draw.rect(tela, CINZA_CLARO, (580, 420, 440, 100))
     pygame.draw.rect(tela, (000, 200, 255), (580, 420, 440, 100), 5)
-def interface_dos_poderes():
+def interface_dos_texto():
     fonte=pygame.font.SysFont(None, 30)
-    A1=fonte.render("Furia De Poseidon - 2 MP Tecla - 1", True, AZUL_CLARO)
-    A2=fonte.render("Caminho Sem Volta - 4 MP Tecla - 2", True, AZUL_CLARO)
-    F1=fonte.render("Labareda Bloqueadora - 2 MP Tecla - 2", True, VERMELHO_CLARO)
-    F2=fonte.render("Os Nonos Do Inferno - 4 MP Tecla - 1", True, VERMELHO_CLARO)
+    A1=fonte.render("Furia De Poseidon - 2 MP - 1", True, AZUL_CLARO)
+    A2=fonte.render("Caminho Sem Volta - 4 MP - 2", True, AZUL_CLARO)
+    F1=fonte.render("Labareda Bloqueadora - 2 MP - 2", True, VERMELHO_CLARO)
+    F2=fonte.render("Os Nonos Do Inferno - 4 MP - 1", True, VERMELHO_CLARO)
+    C=fonte.render("Cancelar o poder - ESC", True, PRETO)
+    RAF=fonte.render("Cheque qual time esta ganhando!", True, PRETO)
+    RAF2=fonte.render("-TAB-", True, PRETO)
+    RAF3=fonte.render("Time O VS Time X", True, PRETO)
     tela.blit(A1, (20, 450))
     tela.blit(A2, (20, 550))
-    tela.blit(F1, (1220, 450))
-    tela.blit(F2, (1220, 550))
+    tela.blit(F2, (1220, 450))
+    tela.blit(F1, (1220, 550))
+    tela.blit(C,  (680, 50))
+    tela.blit(RAF,(645, 940))
+    tela.blit(RAF2, (780, 975))
+    tela.blit(RAF3, (715, 905))
 #Mana 
 
 mana_x1 = 100 #Água
@@ -305,7 +313,7 @@ while rodando:
     if Ganhador is not None:
         desenhar_caixa_dos_botoes()
         desenhar_reiniciar_e_sair()
-    interface_dos_poderes()
+    interface_dos_texto()
     pygame.display.flip()
     relogio.tick(60)
 
