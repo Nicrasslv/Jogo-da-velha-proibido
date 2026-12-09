@@ -1,6 +1,7 @@
 import pygame
 import sys
-import poderesFOGO  
+import poderesFOGO 
+import poderesAGUA 
 pygame.init()
 
 
@@ -177,7 +178,9 @@ Ganhador=None
 tabuleiro=[[None]*5 for _ in range(5)]
 modo_poder = None
 usos_fogo = {"3x3": True, "bloqueio": True}
+usos_agua = {"tsunami": True, "armadilha": True}
 
+relogio = pygame.time.Clock()
 while rodando:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -200,7 +203,15 @@ while rodando:
                         print("X ativou Bloqueio de Fogo!")
                     elif event.key == pygame.K_ESCAPE:
                         modo_poder = None
-
+                if Jogador_atual == "O":
+                    if event.key == pygame.K_1 and usos_agua["tsunami"] and mana_O >= custo_skill_agua1:
+                        modo_poder = "tsunami"
+                        print("O ativou o Tsunami!")
+                    elif event.key == pygame.K_2 and usos_agua["armadilha"] and mana_O >= custo_skill_agua2:
+                        modo_poder = "armadilha"
+                        print("O ativou a Armadilha!")
+                    elif event.key == pygame.K_ESCAPE:
+                        modo_poder = None
             if event.type == pygame.MOUSEBUTTONDOWN:
                 posi_x, posi_y = pygame.mouse.get_pos()
                 casa = casa_clicada(posi_x, posi_y)
@@ -219,9 +230,22 @@ while rodando:
                         mana_X = mana_X - custo_skill_fogo2
                         modo_poder = None
                         Jogador_atual = "O"
+                    elif Jogador_atual == "O" and modo_poder == "tsunami":
+                        poderesAGUA.iniciar_tsunami(linha, coluna)
+                        usos_agua["tsunami"] = False
+                        mana_O = mana_O - custo_skill_agua1
+                        modo_poder = None
+                    elif Jogador_atual == "O" and modo_poder == "armadilha":
+                        poderesAGUA.colocar_armadilha(linha, coluna)
+                        usos_agua["armadilha"] = False
+                        mana_O = mana_O - custo_skill_agua2
+                        modo_poder = None
+                        Jogador_atual = "X"
                     else:
                         if tabuleiro[linha][coluna] is None and poderesFOGO.matriz_fogo[linha][coluna] == 0:
                             salvar_jogada(linha, coluna, Jogador_atual)
+                            if Jogador_atual == "X":
+                                poderesAGUA.verificar_armadilha(linha, coluna)
                             poderesFOGO.atualizar_fogo()
                             modo_poder = None
                             if Jogador_atual == "X":
@@ -253,12 +277,18 @@ while rodando:
         Ganhador = verificar_vencedor()
     desenhar_tabuleiro()
     poderesFOGO.desenhar_fogo(tela, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA)
+    poderesAGUA.atualizar_tsunami(tabuleiro)
+    poderesAGUA.atualizar_armadilha(tabuleiro)
     desenhar_jogadas_salvas()
+    poderesAGUA.desenhar_tsunami(tela, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA)
+    poderesAGUA.desenhar_armadilha(tela, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA)
     desenhar_mana()
     if Ganhador is not None:
         desenhar_caixa_dos_botoes()
         desenhar_reiniciar_e_sair()
+    
     pygame.display.flip()
+    relogio.tick(60)
 
 pygame.quit()
 sys.exit()
