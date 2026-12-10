@@ -191,7 +191,7 @@ while rodando:
         Ganhador = tabfun.tabuleiro_cheio(tabuleiro, LINHAS)
     if Ganhador is None:
         Ganhador = tabfun.verificar_vencedor(LINHAS, tabuleiro)
-    tabvis.desenhar_tabuleiro(BRANCO, CINZA, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_TAB, TAMANHO_DA_CASA, tela, LINHAS)
+    tabvis.desenhar_tabuleiro()
     poderesFOGO.desenhar_fogo(tela, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA)
     poderesAGUA.atualizar_tsunami(tabuleiro)
     poderesAGUA.atualizar_armadilha(tabuleiro)
@@ -202,7 +202,7 @@ while rodando:
     if Ganhador is not None:
         tabvis.desenhar_caixa_dos_botoes()
         tabvis.desenhar_reiniciar_e_sair(Ganhador)
-    tabvis.interface_dos_texto(AZUL_CLARO, VERMELHO_CLARO, PRETO, tela)
+    tabvis.interface_dos_texto()
     teclas = pygame.key.get_pressed()
     if teclas[pygame.K_TAB]:
         placarCSV.desenhar_placar_tab(tela)

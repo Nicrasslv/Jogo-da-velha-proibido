@@ -1,5 +1,6 @@
 import pygame
 import sys
+
 BRANCO=(255,255,255)
 PRETO=(0,0,0)
 AZUL=(0,0,255)
@@ -28,7 +29,7 @@ TAMANHO_DA_CASA=TAMANHO_TAB/LINHAS
 tela=pygame.display.set_mode((LARGURA,ALTURA))
 
 
-def interface_dos_texto(AZUL_CLARO, VERMELHO_CLARO, PRETO, tela):
+def interface_dos_texto():
     fonte=pygame.font.SysFont(None, 30)
     A1=fonte.render("Furia De Poseidon - 2 MP - 1", True, AZUL_CLARO)
     A2=fonte.render("Caminho Sem Volta - 4 MP - 2", True, AZUL_CLARO)
@@ -46,7 +47,7 @@ def interface_dos_texto(AZUL_CLARO, VERMELHO_CLARO, PRETO, tela):
     tela.blit(RAF,(645, 940))
     tela.blit(RAF2, (780, 975))
     tela.blit(RAF3, (715, 905))
-def desenhar_tabuleiro(BRANCO, CINZA, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_TAB, TAMANHO_DA_CASA, tela, LINHAS):
+def desenhar_tabuleiro():
     tela.fill(BRANCO)
     pygame.draw.rect(tela, BRANCO, (MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_TAB, TAMANHO_TAB))
     #laço que vai desenhar as linhas, apesar de ser um tabuleiro 5x5 tem so 4 linhas horizontais e verticais por isso vai de 1 ate 4
@@ -57,7 +58,7 @@ def desenhar_tabuleiro(BRANCO, CINZA, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_TAB
         #linhas horizontais
         pos_y=MARGEM_ALTURA+(TAMANHO_DA_CASA*i)
         pygame.draw.line(tela, CINZA, (MARGEM_LARGURA, pos_y), (MARGEM_LARGURA+TAMANHO_TAB, pos_y), 5)
-def desenhar_jogada(linha, coluna, jogador, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA):
+def desenhar_jogada(linha, coluna, jogador):
     pos_x=MARGEM_LARGURA+(TAMANHO_DA_CASA*coluna)+TAMANHO_DA_CASA/2
     pos_y=MARGEM_ALTURA+(TAMANHO_DA_CASA*linha)+TAMANHO_DA_CASA/2
     if jogador=="X":
@@ -70,7 +71,7 @@ def desenhar_jogadas_salvas(LINHAS, tabuleiro):
         for coluna in range(LINHAS):
             jogador=tabuleiro[linha][coluna]
             if jogador is not None:
-                desenhar_jogada(linha, coluna, jogador, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA)
+                desenhar_jogada(linha, coluna, jogador)
 def desenhar_reiniciar_e_sair(Ganhador):
     pygame.draw.rect(tela, CINZA, (600, 460, 180, 50))
     fonte=pygame.font.SysFont(None, 30)
