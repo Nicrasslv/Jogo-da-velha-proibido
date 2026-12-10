@@ -2,6 +2,7 @@ import pygame
 import sys
 import poderesFOGO 
 import poderesAGUA 
+import placarCSV
 pygame.init()
 
 
@@ -210,6 +211,7 @@ while rodando:
             rodando = False
         if ninguem_ganhou:
             if Ganhador is not None:
+                placarCSV.registrar_vitoria(Ganhador)
                 if Ganhador == "empate":
                     print("Empate")
                     ninguem_ganhou = False
@@ -328,8 +330,10 @@ while rodando:
         desenhar_caixa_dos_botoes()
         desenhar_reiniciar_e_sair()
     interface_dos_texto()
+    teclas = pygame.key.get_pressed()
+    if teclas[pygame.K_TAB]:
+        placarCSV.desenhar_placar_tab(tela)
     pygame.display.flip()
     relogio.tick(60)
-
 pygame.quit()
 sys.exit()
