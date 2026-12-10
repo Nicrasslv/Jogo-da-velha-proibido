@@ -275,19 +275,13 @@ while rodando:
                                if mana_X < 6:
                                    jogadas_X += 1
                                    if jogadas_X == 2:
-                                       mana_X = min(mana_X + 3, 6)
-                                   if jogadas_X == 4:
-                                       mana_X = 6
-                                   if mana_X == 6:
-                                       jogadas_X = 0
+                                        mana_X += 1
+                                        jogadas_X = 0
                             else:
                                 if mana_O < 6:
                                     jogadas_O += 1
                                     if jogadas_O == 2:
-                                        mana_O = min(mana_O + 3, 6)
-                                    if jogadas_O == 4:
-                                        mana_O = 6
-                                    if mana_O == 6:
+                                        mana_O += 1
                                         jogadas_O = 0
                             poderesFOGO.atualizar_fogo()
                             modo_poder = None
