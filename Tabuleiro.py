@@ -3,6 +3,8 @@ import sys
 import poderesFOGO 
 import poderesAGUA 
 import placarCSV
+import tabfun
+import tabvis
 pygame.init()
 
 
@@ -37,129 +39,6 @@ tela=pygame.display.set_mode((LARGURA,ALTURA))
 pygame.display.set_caption("Jogo Da Velha Proibido")
 
 Jogador_atual="X"
-#função para desenhar o tabuleiro
-def desenhar_tabuleiro():
-    tela.fill(BRANCO)
-    pygame.draw.rect(tela, BRANCO, (MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_TAB, TAMANHO_TAB))
-    #laço que vai desenhar as linhas, apesar de ser um tabuleiro 5x5 tem so 4 linhas horizontais e verticais por isso vai de 1 ate 4
-    for i in range(1, LINHAS):
-        #linhas verticais
-        pos_x=MARGEM_LARGURA+(TAMANHO_DA_CASA*i)
-        pygame.draw.line(tela, CINZA, (pos_x, MARGEM_ALTURA), (pos_x, MARGEM_ALTURA+TAMANHO_TAB), 5)
-        #linhas horizontais
-        pos_y=MARGEM_ALTURA+(TAMANHO_DA_CASA*i)
-        pygame.draw.line(tela, CINZA, (MARGEM_LARGURA, pos_y), (MARGEM_LARGURA+TAMANHO_TAB, pos_y), 5)
-def casa_clicada(posi_x, posi_y):
-    if posi_x>MARGEM_LARGURA and posi_x<MARGEM_LARGURA+TAMANHO_TAB and posi_y>MARGEM_ALTURA and posi_y<MARGEM_ALTURA+TAMANHO_TAB:
-        coluna=int((posi_x-MARGEM_LARGURA)//TAMANHO_DA_CASA)
-        linha=int((posi_y-MARGEM_ALTURA)//TAMANHO_DA_CASA)
-        return (linha, coluna)
-def desenhar_jogada(linha, coluna, jogador):
-    pos_x=MARGEM_LARGURA+(TAMANHO_DA_CASA*coluna)+TAMANHO_DA_CASA/2
-    pos_y=MARGEM_ALTURA+(TAMANHO_DA_CASA*linha)+TAMANHO_DA_CASA/2
-    if jogador=="X":
-        pygame.draw.line(tela, VERMELHO, (pos_x-TAMANHO_DA_CASA/4, pos_y-TAMANHO_DA_CASA/4), (pos_x+TAMANHO_DA_CASA/4, pos_y+TAMANHO_DA_CASA/4), 5)
-        pygame.draw.line(tela, VERMELHO, (pos_x-TAMANHO_DA_CASA/4, pos_y+TAMANHO_DA_CASA/4), (pos_x+TAMANHO_DA_CASA/4, pos_y-TAMANHO_DA_CASA/4), 5)
-    elif jogador=="O":
-        pygame.draw.circle(tela, AZUL, (int(pos_x), int(pos_y)), int(TAMANHO_DA_CASA/4), 5)
-def salvar_jogada(linha, coluna, jogador):
-    tabuleiro[linha][coluna]=jogador
-    return tabuleiro
-def desenhar_jogadas_salvas():
-    for linha in range(LINHAS):
-        for coluna in range(LINHAS):
-            jogador=tabuleiro[linha][coluna]
-            if jogador is not None:
-                desenhar_jogada(linha, coluna, jogador)
-def verificar_vencedor():
-    for linha in range(LINHAS):
-        if tabuleiro[linha][0] is not None:
-            if tabuleiro[linha][0]==tabuleiro[linha][1]==tabuleiro[linha][2]==tabuleiro[linha][3]==tabuleiro[linha][4]:
-                ganhador=tabuleiro[linha][0]
-                return ganhador
-    for coluna in range(LINHAS):
-        if tabuleiro[0][coluna] is not None:
-            if tabuleiro[0][coluna]==tabuleiro[1][coluna]==tabuleiro[2][coluna]==tabuleiro[3][coluna]==tabuleiro[4][coluna]:
-                ganhador=tabuleiro[0][coluna]
-                return ganhador
-    if tabuleiro[0][0] is not None:
-        if tabuleiro[0][0]==tabuleiro[1][1]==tabuleiro[2][2]==tabuleiro[3][3]==tabuleiro[4][4]:
-            ganhador=tabuleiro[0][0]
-            return ganhador
-    if tabuleiro[0][4] is not None:
-        if tabuleiro[0][4]==tabuleiro[1][3]==tabuleiro[2][2]==tabuleiro[3][1]==tabuleiro[4][0]:
-            ganhador=tabuleiro[0][4]
-            return ganhador
-    if tabuleiro[0][2] is not None:
-        if tabuleiro[0][2]==tabuleiro[1][1]==tabuleiro[2][0]==tabuleiro[1][3]==tabuleiro[2][4]:
-            ganhador=tabuleiro[0][2]
-            return ganhador
-    if tabuleiro[1][2] is not None:
-        if tabuleiro[1][2]==tabuleiro[2][1]==tabuleiro[3][0]==tabuleiro[2][3]==tabuleiro[3][4]:
-            ganhador=tabuleiro[1][2]
-            return ganhador
-    if tabuleiro[2][2] is not None:
-        if tabuleiro[2][2]==tabuleiro[3][1]==tabuleiro[4][0]==tabuleiro[3][3]==tabuleiro[4][4]:
-            ganhador=tabuleiro[2][2]
-            return ganhador
-    if tabuleiro[4][2] is not None:
-        if tabuleiro[4][2]==tabuleiro[3][1]==tabuleiro[2][0]==tabuleiro[3][3]==tabuleiro[2][4]:
-            ganhador=tabuleiro[4][2]
-            return ganhador
-    if tabuleiro[3][2] is not None:
-        if tabuleiro[3][2]==tabuleiro[2][1]==tabuleiro[1][0]==tabuleiro[2][3]==tabuleiro[1][4]:
-            ganhador=tabuleiro[3][2]
-            return ganhador
-    if tabuleiro[2][2] is not None:
-        if tabuleiro[2][2]==tabuleiro[1][1]==tabuleiro[0][0]==tabuleiro[1][3]==tabuleiro[0][4]:
-            ganhador=tabuleiro[2][2]
-            return ganhador
-    return None
-#função pra verificar se o tabuleiro ta cheio e se empatou
-def tabuleiro_cheio():
-    ganhador="empate"
-    for linha in range(LINHAS):
-        for coluna in range(LINHAS):
-            if tabuleiro[linha][coluna] is None:
-                return None
-    return "empate"
-#função para desenhar a caixa que vai guardar o botão de reiniciar e o botão
-#função pra desenhar o quadrado para reiniciar o jogo
-def desenhar_reiniciar_e_sair():
-    pygame.draw.rect(tela, CINZA, (600, 460, 180, 50))
-    fonte=pygame.font.SysFont(None, 30)
-    texto=fonte.render("Reiniciar", True, BRANCO)
-    tela.blit(texto, (645, 475))
-    pygame.draw.rect(tela, CINZA, (820, 460, 180, 50))
-    texto2=fonte.render("Sair", True, BRANCO)
-    if Ganhador is not "empate":
-        texto3=fonte.render(f'a partida acabou, {Ganhador} ganhou!', True, VERDE_ESCURO)
-        tela.blit(texto3, (650, 430))
-    else:
-        texto3=fonte.render(f'a partida acabou, empatou!', True, VERDE_ESCURO)
-        tela.blit(texto3, (670, 430))
-    tela.blit(texto2, (890, 475))
-def desenhar_caixa_dos_botoes():
-    pygame.draw.rect(tela, CINZA_CLARO, (580, 420, 440, 100))
-    pygame.draw.rect(tela, (000, 200, 255), (580, 420, 440, 100), 5)
-def interface_dos_texto():
-    fonte=pygame.font.SysFont(None, 30)
-    A1=fonte.render("Furia De Poseidon - 2 MP - 1", True, AZUL_CLARO)
-    A2=fonte.render("Caminho Sem Volta - 4 MP - 2", True, AZUL_CLARO)
-    F1=fonte.render("Labareda Bloqueadora - 2 MP - 2", True, VERMELHO_CLARO)
-    F2=fonte.render("Os Nonos Do Inferno - 4 MP - 1", True, VERMELHO_CLARO)
-    C=fonte.render("Cancelar o poder - ESC", True, PRETO)
-    RAF=fonte.render("Cheque qual time esta ganhando!", True, PRETO)
-    RAF2=fonte.render("-TAB-", True, PRETO)
-    RAF3=fonte.render("Time O VS Time X", True, PRETO)
-    tela.blit(A1, (20, 450))
-    tela.blit(A2, (20, 550))
-    tela.blit(F2, (1220, 450))
-    tela.blit(F1, (1220, 550))
-    tela.blit(C,  (680, 50))
-    tela.blit(RAF,(645, 940))
-    tela.blit(RAF2, (780, 975))
-    tela.blit(RAF3, (715, 905))
 #Mana 
 
 mana_x1 = 100 #Água
@@ -239,7 +118,7 @@ while rodando:
                         modo_poder = None
             if event.type == pygame.MOUSEBUTTONDOWN:
                 posi_x, posi_y = pygame.mouse.get_pos()
-                casa = casa_clicada(posi_x, posi_y)
+                casa = tabfun.casa_clicada(posi_x, posi_y, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_TAB, TAMANHO_DA_CASA)
                 if casa:
                     linha, coluna = casa
                     print(f"casa clicada: linha {linha}, coluna {coluna}")
@@ -268,7 +147,7 @@ while rodando:
                         Jogador_atual = "X"
                     else:
                         if tabuleiro[linha][coluna] is None and poderesFOGO.matriz_fogo[linha][coluna] == 0:
-                            salvar_jogada(linha, coluna, Jogador_atual)
+                            tabfun.salvar_jogada(linha, coluna, Jogador_atual, tabuleiro)
                             if Jogador_atual == "X":
                                 poderesAGUA.verificar_armadilha(linha, coluna)
                             if Jogador_atual == "X":
@@ -309,21 +188,21 @@ while rodando:
                         rodando = False
 
     if Ganhador is None:
-        Ganhador = tabuleiro_cheio()
+        Ganhador = tabfun.tabuleiro_cheio(tabuleiro, LINHAS)
     if Ganhador is None:
-        Ganhador = verificar_vencedor()
-    desenhar_tabuleiro()
+        Ganhador = tabfun.verificar_vencedor(LINHAS, tabuleiro)
+    tabvis.desenhar_tabuleiro(BRANCO, CINZA, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_TAB, TAMANHO_DA_CASA, tela, LINHAS)
     poderesFOGO.desenhar_fogo(tela, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA)
     poderesAGUA.atualizar_tsunami(tabuleiro)
     poderesAGUA.atualizar_armadilha(tabuleiro)
-    desenhar_jogadas_salvas()
+    tabvis.desenhar_jogadas_salvas(LINHAS, tabuleiro)
     poderesAGUA.desenhar_tsunami(tela, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA)
     poderesAGUA.desenhar_armadilha(tela, MARGEM_LARGURA, MARGEM_ALTURA, TAMANHO_DA_CASA)
     desenhar_mana()
     if Ganhador is not None:
-        desenhar_caixa_dos_botoes()
-        desenhar_reiniciar_e_sair()
-    interface_dos_texto()
+        tabvis.desenhar_caixa_dos_botoes()
+        tabvis.desenhar_reiniciar_e_sair(Ganhador)
+    tabvis.interface_dos_texto(AZUL_CLARO, VERMELHO_CLARO, PRETO, tela)
     teclas = pygame.key.get_pressed()
     if teclas[pygame.K_TAB]:
         placarCSV.desenhar_placar_tab(tela)
