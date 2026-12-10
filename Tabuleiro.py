@@ -145,6 +145,7 @@ while rodando:
                         mana_O = mana_O - custo_skill_agua2
                         modo_poder = None
                         Jogador_atual = "X"
+                        poderesFOGO.atualizar_fogo()
                     else:
                         if tabuleiro[linha][coluna] is None and poderesFOGO.matriz_fogo[linha][coluna] == 0:
                             tabfun.salvar_jogada(linha, coluna, Jogador_atual, tabuleiro)
